@@ -1,7 +1,15 @@
-# Atlas Climate Explorer
+# Atlas Weather
 
-A dependency-free geospatial-style climate demo using an interactive local SVG map, scenario filters, canvas trend chart, synchronized regional table, and accessible chart text.
+A responsive, dependency-free weather dashboard powered by live Open-Meteo weather, geocoding, and air-quality APIs.
 
-Open `index.html` in a browser, or serve the folder with any static server. Values are illustrative demo data, not real climate forecasts.
+Open `index.html` directly or serve the folder locally:
+
+```powershell
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+Weather and air-quality data are provided by Open-Meteo. The app does not require API keys.
 
 MIT licensed.

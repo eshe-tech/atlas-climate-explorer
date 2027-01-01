@@ -1,4 +1,109 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atlas Climate Explorer</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div><p class="eyebrow">Regional demo</p><h1>Atlas Climate</h1></div><label>Scenario<select id="scenario"><option value="baseline">Baseline</option><option value="moderate">Moderate warming</option><option value="high">High warming</option></select></label></header>
-<main><section class="explorer"><article class="map-panel"><h2>Regional temperature</h2><svg id="climate-map" viewBox="0 0 700 430" role="img" aria-label="Interactive regional climate map"></svg><div id="map-detail" class="map-detail" aria-live="polite">Select a region</div></article><aside class="panel"><div class="metric"><span id="region-name">Global sample</span><strong id="region-temp">—</strong><small>projected change</small></div><canvas id="climate-chart" width="420" height="220" role="img" aria-label="Regional temperature trend chart"></canvas><p id="chart-description" class="sr-only"></p></aside></section><section class="panel"><h2>Regional data</h2><div class="table-wrap"><table><thead><tr><th>Region</th><th>Baseline</th><th>Projected change</th><th>Status</th></tr></thead><tbody id="climate-table"></tbody></table></div></section></main><script src="script.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10251f">
+  <title>Atlas Weather</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Atlas Weather home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>ATLAS <b>WEATHER</b></span>
+    </a>
+    <div class="header-actions">
+      <span id="updated-time" class="updated-time">Connecting...</span>
+      <button id="location-button" class="icon-button" type="button" aria-label="Use my location" title="Use my location">
+        <span aria-hidden="true">⌖</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="search-section" aria-label="Search location">
+      <div>
+        <p class="eyebrow">LIVE WEATHER</p>
+        <h1 id="location-heading">Choose a location</h1>
+        <p id="location-meta" class="location-meta">Weather observations and forecasts</p>
+      </div>
+      <form id="search-form" class="search-form" role="search">
+        <label class="sr-only" for="location-search">Search for a city</label>
+        <input id="location-search" type="search" placeholder="Search city or region" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+    </section>
+
+    <section class="quick-cities" aria-label="Popular locations">
+      <button type="button" data-city="London">London</button>
+      <button type="button" data-city="New York">New York</button>
+      <button type="button" data-city="Tokyo">Tokyo</button>
+      <button type="button" data-city="Sydney">Sydney</button>
+      <button type="button" data-city="Cape Town">Cape Town</button>
+    </section>
+
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <section class="dashboard">
+      <article class="weather-primary panel">
+        <div class="weather-main">
+          <div>
+            <p id="weather-summary" class="weather-summary">Loading conditions</p>
+            <div class="temperature-row">
+              <strong id="current-temperature">--°</strong>
+              <div class="weather-icon" id="weather-icon" aria-hidden="true">◌</div>
+            </div>
+            <p id="feels-like" class="feels-like">Fetching local observations</p>
+          </div>
+          <div class="conditions-grid">
+            <div><span>Humidity</span><strong id="humidity">--%</strong></div>
+            <div><span>Wind</span><strong id="wind">-- km/h</strong></div>
+            <div><span>Air quality</span><strong id="air-quality">--</strong></div>
+            <div><span>UV index</span><strong id="uv-index">--</strong></div>
+          </div>
+        </div>
+
+        <div class="forecast-header">
+          <h2>7-day forecast</h2>
+          <span id="timezone-label">Local time</span>
+        </div>
+        <div id="forecast-list" class="forecast-list" aria-label="Seven day forecast"></div>
+      </article>
+
+      <aside class="side-column">
+        <article class="panel sun-panel">
+          <h2>Sun &amp; daylight</h2>
+          <div class="sun-track">
+            <div class="sun-line"><span id="sun-position" class="sun-position"></span></div>
+          </div>
+          <div class="sun-times">
+            <div><span>Sunrise</span><strong id="sunrise">--:--</strong></div>
+            <div><span>Sunset</span><strong id="sunset">--:--</strong></div>
+          </div>
+        </article>
+
+        <article class="panel detail-panel">
+          <h2>Today</h2>
+          <dl>
+            <div><dt>High / Low</dt><dd id="day-range">--° / --°</dd></div>
+            <div><dt>Precipitation</dt><dd id="precipitation">--%</dd></div>
+            <div><dt>Max wind</dt><dd id="max-wind">-- km/h</dd></div>
+            <div><dt>Coordinates</dt><dd id="coordinates">--</dd></div>
+          </dl>
+        </article>
+
+        <article class="panel source-panel">
+          <div class="source-dot"></div>
+          <div>
+            <strong>Live data</strong>
+            <p>Open-Meteo weather and air-quality services</p>
+          </div>
+        </article>
+      </aside>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
